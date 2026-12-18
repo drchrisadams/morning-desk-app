@@ -1,0 +1,35 @@
+/* ---------- sheets: send confirmation and the introduction ---------- */
+.scrim { position: fixed; inset: 0; z-index: 50; background: var(--scrim); display: flex; align-items: flex-end; justify-content: center; animation: fade .18s ease; }
+.sheet {
+  background: var(--card); color: var(--ink); width: 100%; max-width: 600px; max-height: 90vh; max-height: 90dvh; display: flex; flex-direction: column;
+  border-radius: 6px 6px 0 0; border-top: 2px solid var(--brand); padding: 24px var(--pad-r) calc(18px + env(safe-area-inset-bottom, 0px)) var(--pad-l);
+  animation: rise .22s ease;
+}
+/* The last-look sheet and the introduction wear a Rose Gold hairline instead of the brand-colored top edge. */
+[data-theme="wlh"] .sheet {
+  border: 1px solid transparent; border-bottom: 0;
+  background: linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(135deg, var(--metal-a), var(--metal-b) 50%, var(--metal-a)) border-box;
+  background-color: var(--card);
+}
+[data-theme="wlh"] .sheet > .eyebrow { color: var(--accent); }
+.sheet h2 { outline: none; margin-top: 8px; }
+.sheet dl { display: grid; grid-template-columns: auto 1fr; margin: 16px 0 0; font-size: 15px; border-top: 1px solid var(--hairline); }
+.sheet dt, .sheet dd { padding: 9px 0; border-bottom: 1px solid var(--hairline); }
+.sheet dt { color: var(--soft); font-family: var(--caps); font-size: 10.5px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; padding-right: 18px; padding-top: 13px; }
+.sheet dd { margin: 0; min-width: 0; }
+.sheet .bodytext { margin-top: 16px; padding: 14px 16px; background: var(--surface); box-shadow: inset 2px 0 0 var(--brand-text); white-space: pre-wrap; overflow-y: auto; -webkit-overflow-scrolling: touch; min-height: 80px; flex: 1 1 auto; font-size: 16.5px; line-height: 1.6; }
+.sheet .busy { margin-top: 12px; font-size: 14px; color: var(--soft); }
+.sheet .btnrow { margin-top: 18px; flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sheet .btn { padding: 0 10px; }
+.intro .panel { overflow-y: auto; flex: 1 1 auto; min-height: 0; }
+.intro .panel p:not(.eyebrow) { margin-top: 12px; font-size: 16.5px; color: var(--ink); }
+.intro .orn { margin: 0 0 14px; }
+.intro .orn svg { margin: 0; }
+.intro .introrow { display: flex; align-items: center; gap: 18px; margin-top: 22px; flex: none; }
+.intro .introrow .btn.primary { margin-left: auto; min-width: 132px; }
+.pips { display: flex; gap: 6px; }
+.pips i { width: 14px; height: 2px; background: var(--hairline); }
+.pips i.on { background: var(--brand-text); }
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { transform: translateY(24px); opacity: 0; } }
+

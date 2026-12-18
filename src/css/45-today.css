@@ -1,0 +1,95 @@
+/* ---------- Today: My day, Needs you, Tomorrow (40-today.js) ---------- */
+/* Small capital subheads inside a section: quieter than the section's own serif heading. */
+.myd-h { display: flex; align-items: center; gap: 8px; font-family: var(--caps); font-size: 11px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--soft); margin: 26px 0 8px; }
+.myd-quiet { color: var(--soft); font-size: 15px; padding: 10px 0; border-top: 1px solid var(--hairline); }
+.myd-quiet.small { border-top: 0; padding: 8px 0 0; font-size: 13.5px; }
+
+/* Now and next: two short entries under a thin rule, the title in the serif. */
+.myday-now { display: grid; gap: 0; margin-top: 4px; }
+.nn { padding: 14px 0 14px 16px; border-left: 2px solid var(--hairline); }
+.nn + .nn { border-top: 1px solid var(--hairline); }
+.nn-now { border-left-color: var(--accent); }
+.nn-next { border-left-color: var(--brand-text); }
+.nn-label { font-family: var(--caps); font-size: 10.5px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--soft); }
+.nn-now .nn-label { color: var(--accent); }
+.nn-title { font-family: var(--serif); font-size: 23px; line-height: 1.22; margin-top: 4px; }
+.nn-done .nn-title { font-size: 20px; color: var(--ink); }
+.nn-meta { font-size: 14.5px; color: var(--soft); margin-top: 3px; }
+.nn-meta:empty { display: none; }
+.nn-note { font-size: 14px; color: var(--warn-ink); margin-top: 6px; }
+.nn .srcs { margin-top: 6px; }
+
+/* The day: the shared timeline rows, with quiet rows for free and muted events and a bracket for overlaps. */
+.myday-list .ev.quiet .title { color: var(--soft); }
+.myday-list .ev.allday { padding: 11px 0; }
+.myday-list .ev.allday .title { font-size: 17px; }
+.myday .srcs, .myday-tomorrow .srcs, .mute-pick .srcs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.srcs.tight { margin-top: 5px; }
+.srcs .with { font-size: 13px; color: var(--ink); }
+
+.srcs .note { font-family: var(--caps); font-size: 10px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--soft); }
+.myday-bracket { position: relative; margin-left: -12px; padding-left: 10px; border-left: 2px solid var(--accent); border-bottom: 1px solid var(--hairline); }
+.myday-bracket .ev:last-child { border-bottom: 0; }
+.bracket-label { display: flex; align-items: center; gap: 6px; padding-top: 10px; font-family: var(--caps); font-size: 10.5px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+.myday-bracket .ev:first-of-type { padding-top: 8px; }
+
+/* Overlaps today: the engine's sentence, its weight in words, and the two ways to deal with it. */
+.myday-overlap { padding: 14px 0 6px 16px; border-left: 1px solid var(--edge); border-top: 1px solid var(--hairline); }
+.myday-overlap.sev-high { border-left: 3px solid var(--accent); padding-left: 14px; }
+.myday-overlap.sev-low, .myday-overlap.sev-info { border-left-style: dashed; }
+.ovl-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-family: var(--caps); font-size: 10.5px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--soft); }
+.ovl-top .ico { color: var(--soft); }
+.sev-high .ovl-top .sev, .sev-high .ovl-top .ico { color: var(--accent); }
+.ovl-top .when { letter-spacing: .12em; }
+.ovl-text { font-family: var(--serif); font-size: 18.5px; line-height: 1.32; margin-top: 6px; }
+.ovl-acts { gap: 0 20px; margin-top: 4px; }
+.myday-undo { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; padding: 6px 0 6px 16px; border-left: 1px solid var(--hairline); border-top: 1px solid var(--hairline); font-size: 15px; }
+.myday-settled { font-size: 14px; color: var(--soft); }
+.myday-settled-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hairline); }
+.myday-settled-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; padding: 6px 0; border-bottom: 1px solid var(--hairline); font-size: 14.5px; color: var(--soft); }
+.myday-overlaps .myd-quiet:last-child { border-bottom: 1px solid var(--hairline); }
+
+/* The partner's day: one compact strip, for information. */
+.myday-partner .myd-h .dot { width: 8px; height: 8px; }
+.partner-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hairline); display: flex; flex-wrap: wrap; gap: 0 22px; }
+.partner-list li { display: flex; gap: 8px; align-items: baseline; padding: 9px 0; font-size: 15px; color: var(--soft); }
+.partner-list .pt { font-variant-numeric: tabular-nums; font-size: 13px; }
+
+/* Needs you: three counts that lead to Replies, the reply windows, the mail. */
+.needs-counts { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); margin-top: 6px; }
+.needs-count { display: flex; flex-direction: column; justify-content: center; min-height: 72px; padding: 10px 12px 10px 0; text-decoration: none; color: var(--ink); }
+.needs-count + .needs-count { border-left: 1px solid var(--hairline); padding-left: 14px; }
+.needs-count .n { font-family: var(--serif); font-size: 30px; line-height: 1.05; font-variant-numeric: lining-nums tabular-nums; }
+.needs-count .l { font-family: var(--caps); font-size: 10px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--brand-text); margin-top: 4px; line-height: 1.35; }
+.needs-count:active { background: var(--tint); }
+.reply-windows .windows .ev { padding: 12px 0; }
+.reply-windows .windows .title { font-size: 17.5px; }
+.reply-windows .ev.now .time { color: var(--accent); }
+.reply-windows .fit { font-size: 14.5px; color: var(--soft); margin-top: 3px; }
+.win-acts { margin-top: 4px; }
+.needs .chips { margin-top: -2px; }
+
+.myday-tomorrow .sect-h .count { margin-left: auto; color: var(--warn-ink); }
+.myday-tomorrow .btnrow { margin-top: 4px; }
+
+/* The "Never flag" sheet: one choice per event. */
+.mute-picks { display: grid; gap: 8px; margin-top: 16px; overflow-y: auto; }
+.mute-pick { display: block; width: 100%; min-height: 56px; padding: 12px 14px; text-align: left; background: var(--surface); color: var(--ink); border: 1px solid var(--edge); border-radius: 2px; }
+.mute-pick .mp-title { display: block; font-family: var(--serif); font-size: 19px; line-height: 1.25; }
+.mute-pick .mp-meta { display: block; font-size: 14px; color: var(--soft); margin-top: 2px; }
+.sheet .btnrow.one { grid-template-columns: 1fr; }
+
+@media (max-width: 359px) {
+  .nn-title { font-size: 21px; }
+  .needs-count .n { font-size: 26px; }
+  .needs-count + .needs-count { padding-left: 10px; }
+  .needs-count .l { letter-spacing: .1em; }
+  .ovl-text { font-size: 17.5px; }
+}
+@media (min-width: 900px) {
+  /* The right-hand pane holds My day and Tomorrow; it starts level with the greeting on the left. */
+  .myday-wide > .sect:first-child { margin-top: 6px; }
+  .myday-wide { max-width: 640px; }
+  .needs-count:hover { background: var(--tint); }
+  .view-today #view .metarow .updated { flex-basis: 100%; margin-bottom: 2px; }
+}

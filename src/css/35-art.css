@@ -1,0 +1,25 @@
+/* ---------- the horizon on Today (original drawing, colors from the theme) ---------- */
+.scene { position: relative; height: 104px; margin: -24px calc(50% - 50vw) 22px; background: var(--sky); overflow: hidden; }
+.scene svg { position: absolute; left: 0; bottom: -1px; width: 100%; height: 78px; display: block; }
+.scene .sun { position: absolute; left: 68%; top: 26px; width: 34px; height: 34px; border-radius: 50%; background: var(--sun); }
+.scene.rise .sun { animation: sunrise 1.8s ease-out; }
+.scene .r1 { fill: var(--ridge-1); } .scene .r2 { fill: var(--ridge-2); } .scene .r3 { fill: var(--ridge-3); } .scene .r4 { fill: var(--surface); }
+@keyframes sunrise { from { transform: translateY(16px); opacity: .3; } }
+/* The brand palette has its own drawing: a fine Rose Gold sunburst rising behind low Forest hills.
+   Both drawings are in the page; the palette decides which one shows. */
+.scene .hills, .scene .burst { display: none; }
+[data-theme="wlh"] .scene .land, [data-theme="wlh"] .scene .sun { display: none; }
+[data-theme="wlh"] .scene .hills { display: block; }
+[data-theme="wlh"] .scene svg.burst { display: block; left: 50%; bottom: 0; width: 240px; height: 104px; margin-left: -120px; fill: none; stroke-width: .8; stroke-linecap: round; }
+.scene.rise svg.burst { animation: sunrise 1.8s ease-out; }
+.burst .ga, .sunmark .ga { stop-color: var(--metal-a, var(--sun)); } .burst .gb, .sunmark .gb { stop-color: var(--metal-b, var(--sun)); }
+.contours { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto 6px; fill: none; stroke: var(--hairline); stroke-width: 1; }
+.sunmark { display: none; width: 100%; max-width: 300px; height: auto; margin: 0 auto 14px; fill: none; stroke-width: .8; stroke-linecap: round; }
+[data-theme="wlh"] .contours { display: none; }
+[data-theme="wlh"] .sunmark { display: block; }
+.orn { display: block; }
+.sprig, .fan { display: block; width: 120px; height: 24px; margin: 0 auto; fill: none; stroke: var(--edge); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+.fan { display: none; stroke: var(--metal-a, var(--edge)); }
+[data-theme="wlh"] .orn .sprig { display: none; }
+[data-theme="wlh"] .orn .fan { display: block; }
+

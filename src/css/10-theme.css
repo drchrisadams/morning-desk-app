@@ -1,0 +1,177 @@
+/* ==========================================================================
+   THEMES: every color in the app lives in this one block and nowhere else.
+   "We Live Here" is the brand palette and the default. After it come five
+   palettes taken from the Middle Tennessee landscape. Each has a light set
+   and a dark set of the same names. The owner picks one in Settings; the page
+   carries it as data-theme on <html> (wlh when nothing is chosen).
+   --brand / --brand-ink   primary buttons and the text on them
+   --brand-text            links and small brand-colored text on the page
+   --header / --header-ink the top bar and the text on it
+   --accent / --accent-ink restrained highlight (time-sensitive, "Now")
+   --surface --card --tint page, raised paper, selected or "mine" wash
+   --ink --soft            main text, secondary text
+   --hairline --edge       decorative rules; outlines of fields and buttons
+   --warn-* --ok-bg        notices
+   --dot-0..3              account and calendar tag colors
+   --sky --sun --ridge-1..3 the horizon drawing on Today
+   Every text pair here is checked for WCAG AA contrast by the test suite.
+   ========================================================================== */
+/* We Live Here: the brand (Brand Guidelines 2024).
+   Brand colors, used exactly as given:
+     Black #000000   Parchment #fcf6e2   Cream #e5ded8   Charcoal #828282
+     Camel #dfc7a9   Garnet #76290b      Forest #1e3226  Rose Gold #a97f64 to #f1d5bc
+   Light: Parchment page, Forest brand and top bar, Garnet accent, Camel and Cream fills.
+   Derived tones (not brand colors; each is a brand color moved only as far as contrast needs):
+     --soft #5c5852   Charcoal is 3.9:1 on Parchment, which is fine for outlines (--edge) and tag
+                      dots but too faint for small text, so small secondary text uses this darker
+                      Charcoal (6.4:1 on Parchment).
+     --ink #14120f    Black, warmed a touch so it sits on Parchment like ink on paper.
+     --card #fffdf6   Parchment toward white, for raised paper.
+     --tint #f5ecd6, --warn-bg #ecdcc3   Parchment with a little Camel in it.
+     --hairline #e4dcc6                  Parchment toward Cream, for decorative rules only.
+     --ridge-1..3     Forest, lighter and darker, for the hills under the sunburst. */
+:root, [data-theme="wlh"] {
+  --brand: #1e3226; --brand-ink: #fcf6e2; --brand-text: #1e3226;
+  --header: #1e3226; --header-ink: #fcf6e2;
+  --accent: #76290b; --accent-ink: #fcf6e2;
+  --surface: #fcf6e2; --card: #fffdf6; --tint: #f5ecd6;
+  --ink: #14120f; --soft: #5c5852; --hairline: #e4dcc6; --edge: #828282;
+  --warn-bg: #ecdcc3; --warn-ink: #76290b; --ok-bg: #e5ded8; --scrim: rgba(0, 0, 0, .5);
+  --dot-0: #1e3226; --dot-1: #76290b; --dot-2: #828282; --dot-3: #a97f64;
+  --sky: #1e3226; --sun: #a97f64; --ridge-1: #2a4535; --ridge-2: #223a2c; --ridge-3: #16261c;
+}
+/* Only this palette has these. They are kept out of :root so the other palettes never inherit them.
+   --metal-a / --metal-b  the two ends of the Rose Gold metallic, used for a few thin details only
+   --focus                the keyboard focus ring (Rose Gold; at least 3:1 on every surface)
+   --confirm*             the "Send now" button on the last-look sheet (Garnet) */
+[data-theme="wlh"] {
+  --metal-a: #a97f64; --metal-b: #f1d5bc; --focus: #a97f64;
+  --confirm: #76290b; --confirm-ink: #fcf6e2; --confirm-edge: #76290b;
+}
+/* Pasture: spring grass, fence-board cream, red clay */
+[data-theme="pasture"] {
+  --brand: #345f2c; --brand-ink: #fbf7ea; --brand-text: #2f5827;
+  --header: #27482a; --header-ink: #f6f1e1;
+  --accent: #a04424; --accent-ink: #fff8ee;
+  --surface: #f4efe1; --card: #fcf9ef; --tint: #e6ecd6;
+  --ink: #1e2a1c; --soft: #555f4c; --hairline: #d8d5c7; --edge: #85897b;
+  --warn-bg: #f6e3d0; --warn-ink: #74300f; --ok-bg: #dfead2; --scrim: rgba(21, 29, 20, .5);
+  --dot-0: #3d7030; --dot-1: #a04424; --dot-2: #3b6a8a; --dot-3: #856711;
+  --sky: #e0e0d7; --sun: #d1a792; --ridge-1: #c4ccca; --ridge-2: #b9c6a8; --ridge-3: #86a377;
+}
+/* Limestone Creek: wet stone, moss, pale limestone */
+[data-theme="creek"] {
+  --brand: #35596a; --brand-ink: #f7f8f3; --brand-text: #2e5364;
+  --header: #2b4856; --header-ink: #f1f3ec;
+  --accent: #56651a; --accent-ink: #fbfcf2;
+  --surface: #eeeee5; --card: #f9f9f3; --tint: #dfe6e2;
+  --ink: #1c282d; --soft: #515e63; --hairline: #d3d4cd; --edge: #818785;
+  --warn-bg: #f3e4cf; --warn-ink: #6e3a10; --ok-bg: #e0e8d0; --scrim: rgba(20, 28, 32, .5);
+  --dot-0: #35596a; --dot-1: #5f7020; --dot-2: #9a5528; --dot-3: #6c5a8c;
+  --sky: #daded7; --sun: #cbae96; --ridge-1: #bec7c5; --ridge-2: #c0c6a6; --ridge-3: #98a26f;
+}
+/* Autumn Oak: russet leaf, ochre, bark, parchment */
+[data-theme="oak"] {
+  --brand: #863a1c; --brand-ink: #fdf6e7; --brand-text: #7e3618;
+  --header: #4a2c1c; --header-ink: #f7ecd6;
+  --accent: #7d5a06; --accent-ink: #fff9e8;
+  --surface: #f5ecd8; --card: #fcf6e7; --tint: #ecdfc3;
+  --ink: #2a1f17; --soft: #655646; --hairline: #dbd1bf; --edge: #8f8577;
+  --warn-bg: #f4dcc6; --warn-ink: #742b10; --ok-bg: #e6e3c2; --scrim: rgba(29, 22, 16, .5);
+  --dot-0: #9a3f1c; --dot-1: #86620a; --dot-2: #566a28; --dot-3: #6d4a62;
+  --sky: #e9ddc1; --sun: #c6b281; --ridge-1: #d8c8a2; --ridge-2: #d8b59c; --ridge-3: #be8467;
+}
+/* Winter Field: frost, straw, dusk slate */
+[data-theme="winter"] {
+  --brand: #3c4a66; --brand-ink: #f8fafb; --brand-text: #364460;
+  --header: #2f3a50; --header-ink: #eef1f4;
+  --accent: #7a5c10; --accent-ink: #fffaea;
+  --surface: #edf0f2; --card: #f9fafb; --tint: #dde3ea;
+  --ink: #1d2530; --soft: #525d69; --hairline: #d2d6d9; --edge: #81868d;
+  --warn-bg: #f3e6cc; --warn-ink: #6b3d0a; --ok-bg: #dde8e0; --scrim: rgba(20, 26, 34, .5);
+  --dot-0: #3c4a66; --dot-1: #806214; --dot-2: #a03c3c; --dot-3: #3d6b55;
+  --sky: #dadee3; --sun: #bfb495; --ridge-1: #bfc5ce; --ridge-2: #cac3ab; --ridge-3: #ac9b6d;
+}
+/* Redbud: redbud blossom, new leaf, spring cloud */
+[data-theme="redbud"] {
+  --brand: #8a2e69; --brand-ink: #fdf8fb; --brand-text: #832a63;
+  --header: #5b2148; --header-ink: #f8eef4;
+  --accent: #44691a; --accent-ink: #f9fdf0;
+  --surface: #f4f0f2; --card: #fcfafb; --tint: #ecdfe8;
+  --ink: #291e28; --soft: #635664; --hairline: #dad5d8; --edge: #8e878d;
+  --warn-bg: #f5e3cf; --warn-ink: #70370e; --ok-bg: #e2ebd3; --scrim: rgba(29, 21, 28, .5);
+  --dot-0: #9c3478; --dot-1: #4c741e; --dot-2: #3d6a92; --dot-3: #7c5a3a;
+  --sky: #e0e1e7; --sun: #adbc99; --ridge-1: #c4cdd9; --ridge-2: #d8b4cb; --ridge-3: #bf7fa9;
+}
+@media (prefers-color-scheme: dark) {
+  /* We Live Here, dark: Forest running down to near-black, Parchment ink, Camel for buttons and links.
+     Derived: --accent #de8964 is Garnet lightened just until it reads on Forest (4.5:1 or better);
+     --soft #b8b1a6 is Cream dimmed; --surface / --card / --ridge-* are Forest darkened; --warn-bg is
+     Garnet darkened. Garnet itself is still used, exactly, for the "Send now" button. */
+  :root, [data-theme="wlh"] {
+    --brand: #dfc7a9; --brand-ink: #0f1712; --brand-text: #dfc7a9;
+    --header: #1e3226; --header-ink: #fcf6e2;
+    --accent: #de8964; --accent-ink: #1b0a03;
+    --surface: #0c120e; --card: #141e18; --tint: #1e3226;
+    --ink: #fcf6e2; --soft: #b8b1a6; --hairline: #26332b; --edge: #828282;
+    --warn-bg: #2e1509; --warn-ink: #f1d5bc; --ok-bg: #1a2a20; --scrim: rgba(0, 0, 0, .66);
+    --dot-0: #dfc7a9; --dot-1: #de8964; --dot-2: #828282; --dot-3: #a97f64;
+    --sky: #1e3226; --sun: #a97f64; --ridge-1: #264032; --ridge-2: #1a2c21; --ridge-3: #121d16;
+  }
+  [data-theme="wlh"] {
+    --metal-a: #a97f64; --metal-b: #f1d5bc; --focus: #f1d5bc;
+    --confirm: #76290b; --confirm-ink: #fcf6e2; --confirm-edge: #de8964;
+  }
+  [data-theme="pasture"] {
+    --brand: #9fcb86; --brand-ink: #11210f; --brand-text: #a6d08e;
+    --header: #1a2c1a; --header-ink: #eee9d8;
+    --accent: #e59a76; --accent-ink: #27120a;
+    --surface: #111a11; --card: #192419; --tint: #213020;
+    --ink: #ebe7d7; --soft: #a8b39d; --hairline: #343b31; --edge: #6d7064;
+    --warn-bg: #36241a; --warn-ink: #f3c6a8; --ok-bg: #1d3020; --scrim: rgba(0, 0, 0, .64);
+    --dot-0: #9fcb86; --dot-1: #e59a76; --dot-2: #8fbbd9; --dot-3: #d9bb62;
+    --sky: #202d29; --sun: #90674e; --ridge-1: #354847; --ridge-2: #394c33; --ridge-3: #516a47;
+  }
+  [data-theme="creek"] {
+    --brand: #9cc3d3; --brand-ink: #0e1c22; --brand-text: #a3c9d8;
+    --header: #182a32; --header-ink: #e7ece6;
+    --accent: #bccb6e; --accent-ink: #1a1f08;
+    --surface: #0f181b; --card: #172226; --tint: #1e2f35;
+    --ink: #e5eae5; --soft: #a2b0b3; --hairline: #313a3b; --edge: #697070;
+    --warn-bg: #33271a; --warn-ink: #efc9a2; --ok-bg: #222e1b; --scrim: rgba(0, 0, 0, .64);
+    --dot-0: #9cc3d3; --dot-1: #bccb6e; --dot-2: #e0a37c; --dot-3: #b8a9dc;
+    --sky: #202d31; --sun: #8c6b55; --ridge-1: #374950; --ridge-2: #3f4b37; --ridge-3: #5c6944;
+  }
+  [data-theme="oak"] {
+    --brand: #e59c68; --brand-ink: #27130a; --brand-text: #eaa574;
+    --header: #2a1b12; --header-ink: #f2e7d2;
+    --accent: #e2b855; --accent-ink: #241a04;
+    --surface: #19120c; --card: #231a12; --tint: #33251a;
+    --ink: #f0e6d3; --soft: #b9a893; --hairline: #3b342c; --edge: #6f675c;
+    --warn-bg: #3a2217; --warn-ink: #f5c4a6; --ok-bg: #2b2c17; --scrim: rgba(0, 0, 0, .64);
+    --dot-0: #e59c68; --dot-1: #e2b855; --dot-2: #b0c27a; --dot-3: #d0a6c4;
+    --sky: #312615; --sun: #927638; --ridge-1: #514022; --ridge-2: #523927; --ridge-3: #745136;
+  }
+  [data-theme="winter"] {
+    --brand: #adbcdb; --brand-ink: #121a27; --brand-text: #b3c2e0;
+    --header: #1b2230; --header-ink: #e8ecf1;
+    --accent: #dcc47c; --accent-ink: #221b06;
+    --surface: #11151b; --card: #191f28; --tint: #232c3b;
+    --ink: #e7ebf0; --soft: #a2adb9; --hairline: #33373d; --edge: #676b70;
+    --warn-bg: #33291a; --warn-ink: #efcf9f; --ok-bg: #1c2c25; --scrim: rgba(0, 0, 0, .64);
+    --dot-0: #adbcdb; --dot-1: #dcc47c; --dot-2: #e59a9a; --dot-3: #93c7ad;
+    --sky: #242932; --sun: #8b7e55; --ridge-1: #3d4553; --ridge-2: #48473c; --ridge-3: #6b644b;
+  }
+  [data-theme="redbud"] {
+    --brand: #e7a0cb; --brand-ink: #2b0f21; --brand-text: #ecaad2;
+    --header: #2b1626; --header-ink: #f3e9f0;
+    --accent: #abd37e; --accent-ink: #14220a;
+    --surface: #171117; --card: #211921; --tint: #33202f;
+    --ink: #f0e8ee; --soft: #b6a8b5; --hairline: #3a3339; --edge: #6e676d;
+    --warn-bg: #36261a; --warn-ink: #f1c9a3; --ok-bg: #222e1b; --scrim: rgba(0, 0, 0, .64);
+    --dot-0: #e7a0cb; --dot-1: #abd37e; --dot-2: #93bce0; --dot-3: #d9b48e;
+    --sky: #26262f; --sun: #708555; --ridge-1: #3c404f; --ridge-2: #51394a; --ridge-3: #745268;
+  }
+}
+/* ============================ end of themes ============================ */
+

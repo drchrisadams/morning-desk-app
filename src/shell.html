@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--
+  Content-Security-Policy
+  - Nothing loads from anywhere except this folder, and the only network host the page may talk to is api.github.com.
+  - The one inline style block and the two inline script blocks (the tiny theme script in the head, and the app
+    at the end) are allowed by their SHA-256 hashes, so no 'unsafe-inline' is needed. This page is built from
+    app/src by  node tools/build.js , which also computes the hashes in the line below; do not edit index.html
+    by hand. Element.style changes made from script (auto-growing the reply box) go through the CSSOM, which
+    CSP does not restrict.
+  - worker-src 'self' is only for sw.js (the offline app shell).
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://api.github.com; script-src @@SCRIPT_HASHES@@; style-src @@STYLE_HASH@@; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>We Live Here TN: Morning Desk</title>
+<meta name="description" content="A private morning brief and mail remote.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Morning Desk">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<meta name="theme-color" content="#1e3226">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>@@CSS@@</style>
+<script>@@HEAD_JS@@</script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+@@ICONS@@</svg>
+
+<header class="top">
+  <button type="button" class="backbtn" id="backbtn" aria-label="Back to the list"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>Back</button>
+  <span class="logomark" role="img" aria-label="We Live Here logo"></span>
+  <div class="brandmark"><span class="wordmark">We Live Here TN</span><span class="submark">Morning Desk</span></div>
+  <nav class="tabs" id="tabbar" aria-label="Sections"></nav>
+  <span class="spacer"></span>
+  <span class="badge-demo" id="demobadge" hidden>Demo</span>
+  <span class="hdr-actions" id="hdr-actions" hidden></span>
+</header>
+<div class="offline" id="offline" role="status" hidden>You're offline. The brief and mail need a connection.</div>
+<main>
+  <section class="pane" id="pane-list" aria-label="Brief and search"><div class="wrap" id="view"></div></section>
+  <section class="pane" id="pane-detail" aria-label="Conversation"><div class="wrap" id="detail"></div></section>
+</main>
+<div class="sr" id="live" role="status" aria-live="polite"></div>
+<div id="sheetroot"></div>
+<noscript>This app needs JavaScript turned on.</noscript>
+
+<script>@@APP_JS@@</script>
+</body>
+</html>

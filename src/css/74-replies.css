@@ -1,0 +1,111 @@
+/* ---------- Replies tab: the queue ---------- */
+.rep-prep { margin-top: 22px; }
+.rep-prep .btn.block { margin-top: 14px; }
+.rep-prep .rep-honest { margin-top: 8px; }
+.rep-go { margin-top: 16px; gap: 10px 16px; }
+.rep-sect .sect-h h2 { font-size: 24px; }
+.rep-none { padding: 6px 0 2px; }
+.reply-item, .text-item, .waiting-item { border-bottom: 1px solid var(--hairline); }
+.rep-list .item { border-bottom: 0; }
+.rep-list .item .foot { align-items: center; }
+.rep-state { display: inline-flex; align-items: center; gap: 7px; font-family: var(--caps); font-size: 10.5px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); white-space: nowrap; }
+.rep-state .mk { width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--soft); flex: none; }
+.rep-state[data-state="ready"], .rep-state[data-state="edited"] { color: var(--brand-text); }
+.rep-state[data-state="ready"] .mk, .rep-state[data-state="edited"] .mk { background: var(--brand-text); box-shadow: none; }
+.rep-state[data-state="outbox"], .rep-state[data-state="preparing"] { color: var(--accent); }
+.rep-state[data-state="outbox"] .mk, .rep-state[data-state="preparing"] .mk { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.rep-state[data-state="sent"], .rep-state[data-state="replied"] { color: var(--ink); }
+.rep-state[data-state="sent"] .mk, .rep-state[data-state="replied"] .mk { background: var(--ink); box-shadow: none; }
+.rep-state[data-state="unknown"], .rep-state[data-state="problem"] { color: var(--warn-ink); }
+.rep-state[data-state="unknown"] .mk, .rep-state[data-state="problem"] .mk { background: var(--warn-ink); box-shadow: none; }
+.rep-why { font-size: 13px; color: var(--soft); min-width: 0; }
+.rep-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; padding: 0 0 6px; }
+.rep-acts .btn.quiet { font-size: 14px; }
+.rep-later-q { margin: 0; }
+.reply-item[data-state="sent"] .subj, .reply-item[data-state="replied"] .subj { color: var(--soft); }
+.rep-text-prev { color: var(--ink); }
+.rep-aside { margin-top: 26px; }
+.rep-aside-list { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--hairline); }
+.rep-aside-list li { display: flex; align-items: center; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--hairline); }
+.rep-aside-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.rep-aside-t .ttl { font-family: var(--serif); font-size: 17px; line-height: 1.25; }
+
+/* ---------- the outbox ---------- */
+.outbox { margin-top: 28px; }
+.obx-line { font-size: 14.5px; color: var(--soft); margin: 2px 0 6px; }
+.obx-line.stopped { color: var(--warn-ink); font-weight: 600; }
+.obx-list { border-top: 1px solid var(--hairline); }
+.outbox-item { padding: 12px 0 8px; border-bottom: 1px solid var(--hairline); }
+.obx-top { display: flex; align-items: center; gap: 12px; }
+.obx-state { font-family: var(--caps); font-size: 10.5px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--soft); }
+.outbox-item[data-state="sending"] .obx-state, .outbox-item[data-state="waiting"] .obx-state { color: var(--accent); }
+.outbox-item[data-state="sent"] .obx-state { color: var(--brand-text); }
+.outbox-item[data-state="not-sent"] .obx-state, .outbox-item[data-state="unknown"] .obx-state, .outbox-item[data-state="confirm"] .obx-state { color: var(--warn-ink); }
+.outbox-item[data-state="unknown"] { background: var(--warn-bg); color: var(--warn-ink); margin: 0 -12px; padding-left: 12px; padding-right: 12px; }
+.outbox-item[data-state="unknown"] .obx-subj, .outbox-item[data-state="unknown"] .obx-detail, .outbox-item[data-state="unknown"] .btn.quiet { color: var(--warn-ink); }
+.obx-flag { font-size: 12.5px; color: var(--soft); border-bottom: 1px solid var(--edge); }
+.obx-who { font-weight: 600; margin-top: 6px; }
+.obx-subj { font-family: var(--serif); font-size: 18px; line-height: 1.25; }
+.obx-detail { font-size: 14px; color: var(--soft); margin-top: 4px; }
+.obx-going { display: flex; align-items: center; gap: 10px; margin-top: 6px; font-size: 14px; color: var(--soft); }
+.obx-going .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--brand-text); flex: none; animation: pulse 1.6s ease-in-out infinite; }
+.obx-acts { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.obx-acts .btn.quiet { font-size: 14.5px; }
+.obx-empty { padding: 10px 0; }
+/* The small status while the outbox works, wherever he is: above the tab bar on a phone. */
+.obx-pill-wrap { position: fixed; left: 0; right: 0; bottom: calc(66px + env(safe-area-inset-bottom, 0px)); z-index: 25; display: flex; justify-content: center; pointer-events: none; }
+.obx-pill {
+  pointer-events: auto; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 18px; border-radius: 22px;
+  background: var(--card); color: var(--ink); border: 1px solid var(--edge); box-shadow: 0 2px 10px var(--scrim);
+  font-family: var(--caps); font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+}
+.obx-pill .ico { color: var(--brand-text); }
+.obx-pill.stopped { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-ink); }
+.obx-pill.stopped .ico { color: var(--warn-ink); }
+body.obx-on .pane { padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
+/* In a conversation on a phone the tab bar is gone: the status takes its place as a slim bar along the bottom. */
+body.has-detail .obx-pill-wrap { bottom: 0; background: var(--card); border-top: 1px solid var(--hairline); padding: 0 0 env(safe-area-inset-bottom, 0px); pointer-events: auto; }
+body.has-detail .obx-pill { border: 0; border-radius: 0; box-shadow: none; background: none; width: 100%; justify-content: center; }
+body.has-detail .obx-pill.stopped { background: var(--warn-bg); }
+body.has-detail.obx-on .pane { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+
+/* ---------- the reply run ---------- */
+.reply-run { position: relative; }
+.run-top { display: flex; align-items: center; gap: 14px; min-height: 44px; }
+.run-top .eyebrow { margin-right: auto; }
+.run-count { font-family: var(--caps); font-size: 12px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); font-variant-numeric: tabular-nums; }
+.run-pips { display: flex; gap: 4px; margin: 6px 0 18px; }
+.run-pips i { flex: 1; height: 2px; background: var(--hairline); }
+.run-pips i.past { background: var(--soft); }
+.run-pips i.on { background: var(--brand-text); }
+.run-ask { margin-top: 14px; font-size: 16px; }
+.run-ask .lbl { margin-bottom: 4px; }
+.run-msg { margin-top: 14px; }
+/* Folded in the run: the first lines of their message, not one cut-off line. */
+.run-msg .msg.shut .body { white-space: pre-line; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; padding-bottom: 0; margin-bottom: 10px; }
+.run-msg .msg.shut { border-bottom: 0; }
+.run-readall { margin: 0 0 6px; }
+.run-msg .msg:not(.shut) + .run-readall { display: none; }
+.run-body .composer { margin-top: 22px; }
+.run-nav { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--hairline); }
+.run-end { text-align: center; padding: 24px 0 8px; }
+.run-end .lede { margin: 10px auto 0; }
+.run-end .orn { margin-bottom: 8px; }
+
+/* ---------- a text ---------- */
+.text-view .conv-h .tag { margin-bottom: 6px; }
+.text-msg { padding-left: 0; }
+.text-composer .draftview { font-size: 17px; }
+.text-note { margin-top: 10px; font-size: 13px; color: var(--soft); }
+
+@media (max-width: 359px) {
+  .rep-acts { gap: 0 16px; }
+  .run-top { gap: 10px; }
+  .obx-pill { padding: 0 14px; letter-spacing: .1em; }
+}
+@media (min-width: 900px) {
+  .obx-pill-wrap, body.has-detail .obx-pill-wrap { left: auto; right: 28px; bottom: 24px; background: none; border: 0; padding: 0; pointer-events: none; }
+  body.has-detail .obx-pill { width: auto; border: 1px solid var(--edge); border-radius: 22px; background: var(--card); box-shadow: 0 2px 10px var(--scrim); }
+  body.has-detail .obx-pill.stopped { background: var(--warn-bg); border-color: var(--warn-ink); }
+  body.obx-on .pane { padding-bottom: 96px; }
+}

@@ -1,0 +1,78 @@
+/* ---------- top bar ---------- */
+.top {
+  position: sticky; top: 0; z-index: 20; background: var(--header); color: var(--header-ink);
+  padding: calc(env(safe-area-inset-top, 0px) + 9px) var(--pad-r) 9px var(--pad-l);
+  display: flex; align-items: center; gap: 12px; min-height: 58px;
+}
+/* The brand's thin double rule in Rose Gold, along the foot of the top bar. */
+[data-theme="wlh"] .top { padding-bottom: 12px; }
+[data-theme="wlh"] .top::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; pointer-events: none;
+  background: linear-gradient(90deg, var(--metal-a), var(--metal-b) 50%, var(--metal-a)) top / 100% 1px no-repeat,
+    linear-gradient(90deg, var(--metal-a), var(--metal-b) 50%, var(--metal-a)) bottom / 100% 1px no-repeat;
+}
+/* The mark is carried in the page once (a custom property), and used by both spellings of mask. */
+:root { --logo-mark: url(@@INLINE:logo-mark.png@@); }
+.logomark { flex: none; height: 38px; width: 32.8px; background: currentColor; -webkit-mask: var(--logo-mark) center / contain no-repeat; mask: var(--logo-mark) center / contain no-repeat; }
+.brandmark { display: flex; flex-direction: column; min-width: 0; line-height: 1.1; }
+.wordmark { font-family: var(--serif); font-size: 21px; letter-spacing: .01em; white-space: nowrap; }
+.submark { font-family: var(--caps); font-size: 9.5px; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; white-space: nowrap; margin-top: 4px; }
+[data-theme="wlh"] .submark { color: var(--metal-b); }
+.top .spacer { flex: 1; }
+.badge-demo { font-family: var(--caps); font-size: 10px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding: 2px 0 3px .24em; white-space: nowrap; }
+.backbtn {
+  display: none; align-items: center; gap: 4px; background: none; border: 0; color: inherit;
+  min-height: 44px; min-width: 44px; padding: 0 12px 0 0; margin-left: -6px;
+  font-family: var(--caps); font-size: 11px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase;
+}
+body.has-detail .backbtn { display: inline-flex; flex: none; white-space: nowrap; }
+.badge-demo, .hdr-actions { flex: none; }
+/* A conversation, the reply run or a text on a phone: Back takes the logo's place, so Back, the name, the demo
+   mark and the gear all fit on one line. On the smallest phones the name gives way too. */
+@media (max-width: 899px) {
+  body.has-detail .top { gap: 8px; }
+  body.has-detail .logomark { display: none; }
+  body.has-detail .backbtn { padding-right: 6px; }
+  body.has-detail .brandmark { flex: 0 1 auto; overflow: hidden; }
+  body.has-detail .wordmark, body.has-detail .submark { overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 359px) { body.has-detail .brandmark { display: none; } }
+
+/* ---------- tab bar (bottom on phones, in the top bar on wide screens) ---------- */
+.tabs {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+  background: var(--card); color: var(--soft); border-top: 1px solid var(--hairline);
+  padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+.tabs button {
+  position: relative; background: none; border: 0; min-height: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 5px; font-family: var(--caps); font-size: 10px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: inherit; transition: color .15s ease;
+}
+/* Four tabs on a small phone: the labels stay on one line ("CALENDAR" is the longest). */
+@media (max-width: 379px) { .tabs button { letter-spacing: .1em; padding: 0 2px; white-space: nowrap; } }
+.tabs button::before { content: ""; position: absolute; top: -1px; left: 50%; width: 28px; height: 2px; margin-left: -14px; background: transparent; transition: background-color .15s ease; }
+.tabs button[aria-current="page"] { color: var(--brand-text); }
+.tabs button[aria-current="page"]::before { background: var(--brand-text); }
+[data-theme="wlh"] .tabs button[aria-current="page"]::before { background: linear-gradient(90deg, var(--metal-a), var(--metal-b) 50%, var(--metal-a)); }
+.tabs button .ico { width: 22px; height: 22px; }
+body.has-detail .tabs { display: none; }
+
+/* ---------- header actions: icon buttons at the right of the top bar (MD.header, tabs placed in the header) ---------- */
+.hdr-actions { display: flex; align-items: center; gap: 2px; margin-right: -10px; }
+.hdr-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0;
+  background: none; border: 0; border-radius: 2px; color: inherit; transition: opacity .15s ease;
+}
+.hdr-btn .ico { width: 22px; height: 22px; }
+.hdr-btn::after { content: ""; position: absolute; left: 11px; right: 11px; bottom: 5px; height: 1px; background: transparent; }
+.hdr-btn[aria-current="page"]::after { background: currentColor; }
+[data-theme="wlh"] .hdr-btn[aria-current="page"]::after { background: linear-gradient(90deg, var(--metal-a), var(--metal-b) 50%, var(--metal-a)); }
+
+/* ---------- panes ---------- */
+.pane { padding: 24px var(--pad-r) calc(96px + env(safe-area-inset-bottom, 0px)) var(--pad-l); }
+.pane > .wrap { max-width: 680px; margin: 0 auto; }
+body.has-detail #pane-list { display: none; }
+body:not(.has-detail) #pane-detail { display: none; }
+body.has-detail .pane { padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)); }
+.offline { background: var(--warn-bg); color: var(--warn-ink); font-size: 14px; padding: 8px 16px; text-align: center; }
+
